@@ -22,6 +22,13 @@ builder.Services.AddSyncfusionBlazor();
 builder.Services.AddScoped<SampleService>(); 
 var app = builder.Build();
 
+// Container hosting: the app is served under a sub-path (set by the PathBase environment variable)
+var pathBase = app.Configuration["PathBase"];
+if (!string.IsNullOrEmpty(pathBase))
+{
+    app.UsePathBase(pathBase);
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -30,7 +37,11 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// Behind Cloudflare the container only receives HTTP, so skip the redirect there
+if (string.IsNullOrEmpty(pathBase))
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseStaticFiles();
 app.UseAntiforgery();
