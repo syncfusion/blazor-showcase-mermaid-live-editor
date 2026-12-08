@@ -1,11 +1,15 @@
 ﻿@page "/"
+@code {
+    // Lets <base href> follow the PathBase set for container hosting ("/" when run locally)
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base href="/" />
+    <base href="@($"{HttpContext?.Request.PathBase}/")" />
     <!-- Google Tag Manager -->
     <!-- Load GTM-P3WXFWCW immediately on page load  -->
     <script>
